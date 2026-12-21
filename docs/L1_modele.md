@@ -23,3 +23,17 @@
 
 R6 et le maximum de R9 sont constatés dans nos données ; nous les adoptons comme règles.
 R16 est un ajout du groupe : les fichiers fournis ne contiennent pas de niveau.
+
+## 2. Schéma entité-association
+
+![Schéma entité-association de l'École de langues](L1_schema_EA.png)
+
+| Association | Cardinalités | Remarque |
+|---|---|---|
+| RATTACHER | Etudiant 1,1 – Campus 0,N | |
+| ACCUEILLIR | Session 1,1 – Campus 0,N | le siège n'accueille aucune session |
+| PORTER_SUR | Session 1,1 – Langue 0,N | colonne `categorie` du CSV |
+| RELEVER | Session 0,1 – Niveau 0,N | niveau inconnu pour les sessions fournies |
+| PASSER | Demande 1,1 – Etudiant 0,N | |
+| INSCRIRE | Demande 1,4 – Session 0,N | **porteuse** : date, places, montant, statut |
+| PRECEDER | Niveau 0,1 – Niveau 0,N | **réflexive** : « a pour prérequis » / « est prérequis de » |
