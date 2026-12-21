@@ -37,3 +37,19 @@ R16 est un ajout du groupe : les fichiers fournis ne contiennent pas de niveau.
 | PASSER | Demande 1,1 – Etudiant 0,N | |
 | INSCRIRE | Demande 1,4 – Session 0,N | **porteuse** : date, places, montant, statut |
 | PRECEDER | Niveau 0,1 – Niveau 0,N | **réflexive** : « a pour prérequis » / « est prérequis de » |
+
+## 3. Schéma relationnel
+
+![Schéma relationnel de l'École de langues](L1_schema_relationnel.png)
+
+Clé primaire en gras, clé étrangère précédée de #, colonne facultative suivie de °.
+
+- Campus (**id_campus**, nom, ville, role)
+- Session (**id_session**, libelle, debut, duree_minutes, capacite, prix_unitaire, #id_niveau°, #id_langue, #id_campus)
+- Etudiant (**id_etudiant**, nom, prenom, email°, telephone°, date_inscription, #id_campus)
+- Demande (**id_demande**, code_groupe°, #id_etudiant)
+- Niveau (**id_niveau**, code_niveau, #id_prerequis°)
+- Langue (**id_langue**, nom)
+- Inscription (**id_inscription**, #id_session, #id_demande, date_inscription, nb_places, montant, statut)
+
+Dans Inscription, le couple (id_session, id_demande) est unique : une demande ne contient pas deux fois la même session.
