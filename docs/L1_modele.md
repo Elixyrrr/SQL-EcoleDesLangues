@@ -1,0 +1,25 @@
+# L1 · Modèle — École de langues (groupe 07)
+
+## 1. Règles de gestion
+
+| N° | Règle |
+|---|---|
+| R1 | L'école a un siège et trois sites ; un campus est soit siège, soit site. |
+| R2 | Un étudiant est rattaché à un seul campus ; un campus a 0 à N étudiants. |
+| R3 | Deux étudiants ne partagent pas le même email, sans tenir compte des majuscules ni des espaces ; l'email peut manquer. |
+| R4 | Une session a lieu sur un seul campus. |
+| R5 | Une session porte sur une seule langue. |
+| R6 | Une session dure 45, 60, 90 ou 120 minutes. |
+| R7 | La capacité et le prix d'une session sont strictement positifs. |
+| R8 | Une demande est passée par un seul étudiant. |
+| R9 | Une demande porte sur 1 à 4 sessions différentes, sur un ou plusieurs campus. |
+| R10 | Une demande groupée est « tout ou rien » : ses inscriptions ont toutes le même statut. |
+| R11 | Une inscription concerne une session existante. |
+| R12 | Une inscription est faite au plus tard au début de la session. |
+| R13 | Le montant est positif ou nul ; il vaut places × prix à la date d'inscription. |
+| R14 | Une inscription réserve au moins une place ; elle est confirmée ou annulée. |
+| R15 | Les places confirmées d'une session ne dépassent pas sa capacité. |
+| R16 | Un niveau a au plus un niveau prérequis, qui n'est jamais lui-même. |
+
+R6 et le maximum de R9 sont constatés dans nos données ; nous les adoptons comme règles.
+R16 est un ajout du groupe : les fichiers fournis ne contiennent pas de niveau.
