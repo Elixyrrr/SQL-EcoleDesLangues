@@ -62,9 +62,3 @@ Requêtes : `scripts/03_controles.sql`, dans l'ordre C1 à C9.
 | R8 | Demandes groupées selon le nombre de sites engagés | | 1 site : 793 · 2 sites : 628 · 3 sites : 1 246 |
 | R9 | Taux de remplissage moyen des sessions de 2026, par site | | Angers 57,2 % · Bordeaux 58 % · Tours 56,9 % |
 | R10 | Niveaux à valider, dans l'ordre, pour atteindre C1 | récursive | A1, A2, B1, B2, C1 |
-
-### Choix à justifier
-
-- **Division par comptage.** La version par double négation (`NOT EXISTS` imbriqués) donne le même résultat, 3 619, mais en 1 min 34 s, contre 0,07 s pour le comptage. Elle sera reprise en L5 comme requête lente à optimiser.
-- **Pic de la rentrée.** R5 montre que le 10/09/2026 concentre 16 068 inscriptions, environ 50 fois un jour ordinaire. Ce chiffre servira pour la distribution (L6) et les ADR.
-- **Statistiques.** Le chargement se termine par `DBMS_STATS.GATHER_SCHEMA_STATS`, pour que l'optimiseur connaisse le volume réel des tables. Les plans mesurés en L5 partiront de cet état.
