@@ -21,6 +21,9 @@ Prérequis : le kit du cours, avec le conteneur `oracle-bdd` démarré (`docker 
 | `scripts/04_requetes.sql` | L2 | dix requêtes métier |
 | `scripts/05_normalisation.sql` | L3 | fichier à plat, dépendances fonctionnelles, décomposition sans perte |
 | `scripts/06_denormalisation.sql` | L3 | compteur de places, triggers et mesures |
+| `scripts/07_triggers.sql` | L4 | journal d'audit et contrôle de la date d'inscription |
+| `scripts/08_package.sql` | L4 | package de la demande groupée, tout ou rien |
+| `scripts/09_session1.sql`, `09_session2.sql` | L4 | anomalie de concurrence, à lancer dans deux connexions |
 
 Pour recharger les données, reprendre à partir de `01_schema.sql` : relancer `02_chargement.sql` seul prend plusieurs minutes.
 
@@ -35,12 +38,14 @@ puis `@chemin/vers/01_schema.sql`, et ainsi de suite.
 - `docs/L1_modele.md` : règles de gestion, schéma entité-association, schéma relationnel
 - `docs/L2_chargement_requetes.md` : traitement des défauts, valeurs de contrôle, requêtes et résultats
 - `docs/L3_normalisation.md` : fichier à plat, dépendances fonctionnelles, décomposition, dénormalisation
+- `docs/L4_plsql_transactions.md` : triggers, package, anomalie de concurrence
 
 ## Usage de l'IA
 
 Claude Code (Anthropic) a été utilisé pour :
 
 - le livrable 3 : scripts `05_normalisation.sql` et `06_denormalisation.sql`, document `L3_normalisation.md` ;
+- le livrable 4 : scripts `07` à `09`, document `L4_plsql_transactions.md` ;
 - le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;
 - les schémas Excalidraw du L1.
 
