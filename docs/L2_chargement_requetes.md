@@ -30,7 +30,7 @@ Aucune inscription ne cumule deux motifs.
 
 ### Opérations groupées
 
-Une demande est créée par `id_groupe` (2 667) et une par inscription isolée, soit 349 097 demandes. Son identifiant est le plus petit `id_inscription` qu'elle contient. Neuf groupes portaient deux identifiants d'étudiant : ce sont des doublons, rattachés à la même fiche après fusion.
+Une demande est créée par `id_groupe` (2 667) et une par inscription isolée, soit 349 097 demandes. Son identifiant est le plus petit `id_inscription` qu'elle contient. Neuf groupes portaient deux identifiants d'étudiant : ce sont des doublons, rattachés à la même fiche après fusion. Le statut est enregistré une seule fois, dans la demande : les inscriptions d'un même groupe ont toutes le même.
 
 ## 2. Valeurs de contrôle
 

@@ -34,8 +34,8 @@ R16 est un ajout du groupe : les fichiers fournis ne contiennent pas de niveau.
 | ACCUEILLIR | Session 1,1 – Campus 0,N | le siège n'accueille aucune session |
 | PORTER_SUR | Session 1,1 – Langue 0,N | colonne `categorie` du CSV |
 | RELEVER | Session 0,1 – Niveau 0,N | niveau inconnu pour les sessions fournies |
-| PASSER | Demande 1,1 – Etudiant 0,N | |
-| INSCRIRE | Demande 1,4 – Session 0,N | **porteuse** : date, places, montant, statut |
+| PASSER | Demande 1,1 – Etudiant 0,N | le statut est porté par la demande (R10) |
+| INSCRIRE | Demande 1,4 – Session 0,N | **porteuse** : date, places, montant |
 | PRECEDER | Niveau 0,1 – Niveau 0,N | **réflexive** : « a pour prérequis » / « est prérequis de » |
 
 ## 3. Schéma relationnel
@@ -47,9 +47,9 @@ Clé primaire en gras, clé étrangère précédée de #, colonne facultative su
 - Campus (**id_campus**, nom, ville, role)
 - Session (**id_session**, libelle, debut, duree_minutes, capacite, prix_unitaire, #id_niveau°, #id_langue, #id_campus)
 - Etudiant (**id_etudiant**, nom, prenom, email°, telephone°, date_inscription, #id_campus)
-- Demande (**id_demande**, code_groupe°, #id_etudiant)
+- Demande (**id_demande**, code_groupe°, statut, #id_etudiant)
 - Niveau (**id_niveau**, code_niveau, #id_prerequis°)
 - Langue (**id_langue**, nom)
-- Inscription (**id_inscription**, #id_session, #id_demande, date_inscription, nb_places, montant, statut)
+- Inscription (**id_inscription**, #id_session, #id_demande, date_inscription, nb_places, montant)
 
 Dans Inscription, le couple (id_session, id_demande) est unique : une demande ne contient pas deux fois la même session.
