@@ -24,8 +24,12 @@ Prérequis : le kit du cours, avec le conteneur `oracle-bdd` démarré (`docker 
 | `scripts/07_triggers.sql` | L4 | journal d'audit et contrôle de la date d'inscription |
 | `scripts/08_package.sql` | L4 | package de la demande groupée, tout ou rien |
 | `scripts/09_session1.sql`, `09_session2.sql` | L4 | anomalie de concurrence, à lancer dans deux connexions |
+| `scripts/10_optimisation.sql` | L5 | trois requêtes avant et après, vue matérialisée |
+| `scripts/11_securite.sql` | L5 | rôles, vue de restriction, sécurité par ligne, masquage, audit ; en **SYSTEM** |
+| `scripts/12_preuves.sql` | L5 | ce que voit chaque compte ; le script change lui-même de connexion |
 
 Pour recharger les données, reprendre à partir de `01_schema.sql` : relancer `02_chargement.sql` seul prend plusieurs minutes.
+Si un plan d'exécution ne s'affiche pas après un rechargement (`ORA-01403` dans `06` ou `10`), relancer le script : le plan apparaît au second passage.
 
 En SQL*Plus, par exemple :
 ```
@@ -39,6 +43,7 @@ puis `@chemin/vers/01_schema.sql`, et ainsi de suite.
 - `docs/L2_chargement_requetes.md` : traitement des défauts, valeurs de contrôle, requêtes et résultats
 - `docs/L3_normalisation.md` : fichier à plat, dépendances fonctionnelles, décomposition, dénormalisation
 - `docs/L4_plsql_transactions.md` : triggers, package, anomalie de concurrence
+- `docs/L5_optimisation_securite.md` : plans avant et après, vue matérialisée, droits de chaque compte
 
 ## Usage de l'IA
 
@@ -46,6 +51,7 @@ Claude Code (Anthropic) a été utilisé pour :
 
 - le livrable 3 : scripts `05_normalisation.sql` et `06_denormalisation.sql`, document `L3_normalisation.md` ;
 - le livrable 4 : scripts `07` à `09`, document `L4_plsql_transactions.md` ;
+- le livrable 5 : scripts `10` à `12`, document `L5_optimisation_securite.md` ;
 - le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;
 - les schémas Excalidraw du L1.
 
