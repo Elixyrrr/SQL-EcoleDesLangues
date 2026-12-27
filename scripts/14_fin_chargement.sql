@@ -1,0 +1,8 @@
+-- L6 · Appelé par 14_repartition.sql sur chaque site (ne pas lancer seul).
+BEGIN
+    FOR T IN (SELECT DISTINCT TABLE_NAME FROM USER_TAB_PRIVS_MADE WHERE GRANTEE = 'CLUB') LOOP
+        EXECUTE IMMEDIATE 'REVOKE ALL ON ' || T.TABLE_NAME || ' FROM CLUB';
+    END LOOP;
+    DBMS_STATS.GATHER_SCHEMA_STATS(USER);
+END;
+/
