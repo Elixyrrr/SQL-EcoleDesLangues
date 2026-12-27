@@ -1,0 +1,3 @@
+# Fins de ligne LF partout, même sous Windows : avec des CSV en CRLF, 02_chargement.sql échoue
+* text=auto eol=lf
+*.png binary
