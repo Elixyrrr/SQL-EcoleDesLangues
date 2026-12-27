@@ -1,0 +1,46 @@
+== import
+
+real	2m19.550s
+user	0m0.138s
+sys	0m0.229s
+personnes, suit, frequente
+21471, 118426, 36930
+== R0 : profil du graphe (combien de langues suit une personne ?)
+nb_langues, personnes
+2, 12
+3, 196
+4, 1486
+5, 6792
+6, 12985
+== R1 : pour une personne qui ne suit que 2 langues : langues recommandées, puis campus recommandé à une personne mono-site
+personne, langue_recommandee, personnes_proches
+1475, "anglais", 19660
+1475, "chinois", 19653
+1475, "italien", 19584
+personne, campus_recommande, personnes_proches
+1, "Angers", 12067
+1, "Bordeaux", 9030
+== R2 : quel campus proposer en complément d'un parcours ? (sites fréquentés ensemble)
+site_a, site_b, personnes
+"Angers", "Tours", 7487
+"Bordeaux", "Tours", 6293
+"Angers", "Bordeaux", 5298
+== R3 : paires de langues les plus suivies ensemble (offres groupées)
+langue_a, langue_b, personnes
+"anglais", "chinois", 18242
+"FLE", "anglais", 18224
+"anglais", "espagnol", 18209
+"FLE", "chinois", 18200
+"FLE", "espagnol", 18198
+== mesure : PROFILE d'une recommandation pour une personne qui suit 6 langues (pire cas : nœuds Langue très connectés)
+Planner: "COST"
+Runtime: "SLOTTED"
+Time: 1203
+DbHits: 1633435
+Rows: 3
+Memory (Bytes): 1151008
+== RGPD : effacement d'une personne (droit à l'effacement)
+resultat
+"personne 21000 effacée"
+reste
+0
