@@ -37,6 +37,22 @@ docker exec -it oracle-bdd sqlplus club/club@localhost:1521/FREEPDB1
 ```
 puis `@chemin/vers/01_schema.sql`, et ainsi de suite.
 
+## Livrable 7 : NoSQL (Redis et Neo4j)
+
+Prérequis : `docker compose --profile redis --profile neo4j up -d` dans `3-nosql` du kit. Depuis la racine du dépôt, avec Git Bash :
+
+```
+python -I nosql/preparer_donnees.py donnees
+bash nosql/L7_redis.sh > sorties/L7_redis.log
+bash nosql/L7_neo4j.sh > sorties/L7_neo4j.log
+```
+
+| Script | Rôle |
+|---|---|
+| `nosql/preparer_donnees.py` | opérations valides, sans donnée personnelle, mises en forme pour chaque moteur |
+| `nosql/L7_redis.sh` | places de la rentrée, réservation tout ou rien en Lua, paniers expirant seuls, débit |
+| `nosql/L7_neo4j.sh` | graphe personnes-langues-sites, recommandations, effacement d'une personne |
+
 ## Documents
 
 - `docs/L1_modele.md` : règles de gestion, schéma entité-association, schéma relationnel
@@ -44,6 +60,7 @@ puis `@chemin/vers/01_schema.sql`, et ainsi de suite.
 - `docs/L3_normalisation.md` : fichier à plat, dépendances fonctionnelles, décomposition, dénormalisation
 - `docs/L4_plsql_transactions.md` : triggers, package, anomalie de concurrence
 - `docs/L5_optimisation_securite.md` : plans avant et après, vue matérialisée, droits de chaque compte
+- `docs/L7_nosql.md` : Redis et Neo4j, modèles, mesures, limites
 
 ## Usage de l'IA
 
@@ -52,6 +69,7 @@ Claude Code (Anthropic) a été utilisé pour :
 - le livrable 3 : scripts `05_normalisation.sql` et `06_denormalisation.sql`, document `L3_normalisation.md` ;
 - le livrable 4 : scripts `07` à `09`, document `L4_plsql_transactions.md` ;
 - le livrable 5 : scripts `10` à `12`, document `L5_optimisation_securite.md` ;
+- le livrable 7 : dossier `nosql/`, document `L7_nosql.md` ;
 - le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;
 - les schémas Excalidraw du L1.
 
