@@ -27,6 +27,7 @@ Prérequis : le kit du cours, avec le conteneur `oracle-bdd` démarré (`docker 
 | `scripts/10_optimisation.sql` | L5 | trois requêtes avant et après, vue matérialisée |
 | `scripts/11_securite.sql` | L5 | rôles, vue de restriction, sécurité par ligne, masquage, audit ; en **SYSTEM** |
 | `scripts/12_preuves.sql` | L5 | ce que voit chaque compte ; le script change lui-même de connexion |
+| `scripts/13_objet_relationnel.sql` | Bonus | types objet avec héritage et méthode redéfinie, utilisés dans des requêtes |
 
 Pour recharger les données, reprendre à partir de `01_schema.sql` : relancer `02_chargement.sql` seul prend plusieurs minutes.
 Si un plan d'exécution ne s'affiche pas après un rechargement (`ORA-01403` dans `06` ou `10`), relancer le script : le plan apparaît au second passage.
@@ -44,6 +45,7 @@ puis `@chemin/vers/01_schema.sql`, et ainsi de suite.
 - `docs/L3_normalisation.md` : fichier à plat, dépendances fonctionnelles, décomposition, dénormalisation
 - `docs/L4_plsql_transactions.md` : triggers, package, anomalie de concurrence
 - `docs/L5_optimisation_securite.md` : plans avant et après, vue matérialisée, droits de chaque compte
+- `docs/Bonus_objet_relationnel.md` : types, héritage, méthode redéfinie, résultats
 
 ## Usage de l'IA
 
@@ -52,6 +54,7 @@ Claude Code (Anthropic) a été utilisé pour :
 - le livrable 3 : scripts `05_normalisation.sql` et `06_denormalisation.sql`, document `L3_normalisation.md` ;
 - le livrable 4 : scripts `07` à `09`, document `L4_plsql_transactions.md` ;
 - le livrable 5 : scripts `10` à `12`, document `L5_optimisation_securite.md` ;
+- le bonus : script `13_objet_relationnel.sql`, document `Bonus_objet_relationnel.md` ;
 - le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;
 - les schémas Excalidraw du L1.
 

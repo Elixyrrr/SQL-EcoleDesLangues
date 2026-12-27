@@ -1,0 +1,128 @@
+-- Projet Data Storage Systems · groupe 07 · École de langues
+-- Bonus M2-1 · Type objet avec héritage et méthode, utilisé dans une requête
+-- À exécuter en club, après 02_chargement.sql. Relançable.
+--
+--   T_OFFRE (NOT FINAL, NOT INSTANTIABLE) : code, prix, minutes
+--       prix_par_heure()  -> prix / durée en heures
+--       description()
+--     T_OFFRE_SESSION  UNDER T_OFFRE : une session de cours (langue, campus)
+--     T_OFFRE_GROUPEE  UNDER T_OFFRE : une demande groupée ; redéfinit prix_par_heure()
+--                                      (remise de 10 % dès qu'elle engage 2 campus)
+
+SET LINESIZE 160 PAGESIZE 100 FEEDBACK ON
+
+-- Nettoyage
+DROP TABLE IF EXISTS OFFRE_CATALOGUE PURGE;
+DROP TYPE IF EXISTS T_OFFRE_GROUPEE FORCE;
+DROP TYPE IF EXISTS T_OFFRE_SESSION FORCE;
+DROP TYPE IF EXISTS T_OFFRE FORCE;
+
+CREATE TYPE T_OFFRE AS OBJECT (
+    CODE     VARCHAR2(20 CHAR),
+    PRIX     NUMBER(10,2),
+    MINUTES  NUMBER(6),
+    MEMBER FUNCTION PRIX_PAR_HEURE RETURN NUMBER,
+    MEMBER FUNCTION DESCRIPTION RETURN VARCHAR2
+) NOT FINAL NOT INSTANTIABLE;
+/
+CREATE TYPE BODY T_OFFRE AS
+    MEMBER FUNCTION PRIX_PAR_HEURE RETURN NUMBER IS
+    BEGIN
+        RETURN ROUND(PRIX / (MINUTES / 60), 2);
+    END;
+    MEMBER FUNCTION DESCRIPTION RETURN VARCHAR2 IS
+    BEGIN
+        RETURN 'offre ' || CODE;
+    END;
+END;
+/
+CREATE TYPE T_OFFRE_SESSION UNDER T_OFFRE (
+    LANGUE     VARCHAR2(30 CHAR),
+    ID_CAMPUS  NUMBER(2),
+    OVERRIDING MEMBER FUNCTION DESCRIPTION RETURN VARCHAR2
+);
+/
+CREATE TYPE BODY T_OFFRE_SESSION AS
+    OVERRIDING MEMBER FUNCTION DESCRIPTION RETURN VARCHAR2 IS
+    BEGIN
+        RETURN 'session de ' || LANGUE || ' (campus ' || ID_CAMPUS || ')';
+    END;
+END;
+/
+CREATE TYPE T_OFFRE_GROUPEE UNDER T_OFFRE (
+    NB_CAMPUS  NUMBER(2),
+    NB_SESSIONS NUMBER(3),
+    OVERRIDING MEMBER FUNCTION PRIX_PAR_HEURE RETURN NUMBER,
+    OVERRIDING MEMBER FUNCTION DESCRIPTION RETURN VARCHAR2
+);
+/
+CREATE TYPE BODY T_OFFRE_GROUPEE AS
+    OVERRIDING MEMBER FUNCTION PRIX_PAR_HEURE RETURN NUMBER IS
+    BEGIN
+        RETURN ROUND(PRIX * CASE WHEN NB_CAMPUS >= 2 THEN 0.9 ELSE 1 END / (MINUTES / 60), 2);
+    END;
+    OVERRIDING MEMBER FUNCTION DESCRIPTION RETURN VARCHAR2 IS
+    BEGIN
+        RETURN 'demande groupée : ' || NB_SESSIONS || ' sessions sur ' || NB_CAMPUS || ' campus';
+    END;
+END;
+/
+
+-- Table objet : une ligne = une offre, session ou demande groupée (substituabilité)
+CREATE TABLE OFFRE_CATALOGUE OF T_OFFRE (
+    CONSTRAINT PK_OFFRE PRIMARY KEY (CODE)
+);
+
+-- Les sessions de septembre 2026 (rentrée)
+INSERT INTO OFFRE_CATALOGUE
+SELECT T_OFFRE_SESSION('S' || s.ID_SESSION, s.PRIX_UNITAIRE, s.DUREE_MINUTES, l.NOM, s.ID_CAMPUS)
+FROM SESSION_COURS s
+JOIN LANGUE l ON l.ID_LANGUE = s.ID_LANGUE
+WHERE s.DEBUT >= DATE '2026-09-01' AND s.DEBUT < DATE '2026-10-01';
+
+-- Toutes les demandes groupées, au prix catalogue de leurs sessions
+INSERT INTO OFFRE_CATALOGUE
+SELECT T_OFFRE_GROUPEE(d.CODE_GROUPE, SUM(s.PRIX_UNITAIRE), SUM(s.DUREE_MINUTES),
+                       COUNT(DISTINCT s.ID_CAMPUS), COUNT(*))
+FROM DEMANDE d
+JOIN INSCRIPTION i ON i.ID_DEMANDE = d.ID_DEMANDE
+JOIN SESSION_COURS s ON s.ID_SESSION = i.ID_SESSION
+WHERE d.CODE_GROUPE IS NOT NULL
+GROUP BY d.CODE_GROUPE;
+COMMIT;
+
+-- 1. Composition du catalogue par sous-type (IS OF)
+SELECT CASE WHEN VALUE(o) IS OF (ONLY T_OFFRE_GROUPEE) THEN 'demande groupée'
+            ELSE 'session' END AS type_offre,
+       COUNT(*) AS nb
+FROM OFFRE_CATALOGUE o
+GROUP BY CASE WHEN VALUE(o) IS OF (ONLY T_OFFRE_GROUPEE) THEN 'demande groupée' ELSE 'session' END;
+
+-- 2. Appel polymorphe : la même méthode, une règle différente selon le sous-type
+COLUMN description FORMAT A45
+COLUMN code FORMAT A8
+SELECT o.CODE, o.DESCRIPTION() AS description, o.PRIX, o.MINUTES, o.PRIX_PAR_HEURE() AS prix_heure
+FROM OFFRE_CATALOGUE o
+WHERE o.CODE IN ('G00001', 'G00002', 'G00005')
+   OR o.CODE IN (SELECT 'S' || MIN(ID_SESSION) FROM SESSION_COURS
+                 WHERE DEBUT >= DATE '2026-09-01' AND DEBUT < DATE '2026-10-01')
+ORDER BY prix_heure DESC;
+
+-- 3. TREAT : attribut propre au sous-type ; prix horaire moyen selon le nombre de campus
+SELECT TREAT(VALUE(o) AS T_OFFRE_GROUPEE).NB_CAMPUS AS nb_campus,
+       COUNT(*) AS demandes,
+       ROUND(AVG(o.PRIX_PAR_HEURE()), 2) AS prix_heure_moyen
+FROM OFFRE_CATALOGUE o
+WHERE VALUE(o) IS OF (ONLY T_OFFRE_GROUPEE)
+GROUP BY TREAT(VALUE(o) AS T_OFFRE_GROUPEE).NB_CAMPUS
+ORDER BY nb_campus;
+
+-- 4. Comparaison : prix horaire moyen d'une session seule, par langue
+COLUMN langue FORMAT A12
+SELECT TREAT(VALUE(o) AS T_OFFRE_SESSION).LANGUE AS langue,
+       COUNT(*) AS sessions,
+       ROUND(AVG(o.PRIX_PAR_HEURE()), 2) AS prix_heure_moyen
+FROM OFFRE_CATALOGUE o
+WHERE VALUE(o) IS OF (ONLY T_OFFRE_SESSION)
+GROUP BY TREAT(VALUE(o) AS T_OFFRE_SESSION).LANGUE
+ORDER BY langue;

@@ -1,0 +1,81 @@
+
+Table dropped.
+
+
+Type dropped.
+
+
+Type dropped.
+
+
+Type dropped.
+
+
+Type created.
+
+
+Type body created.
+
+
+Type created.
+
+
+Type body created.
+
+
+Type created.
+
+
+Type body created.
+
+
+Table created.
+
+
+1923 rows created.
+
+
+2667 rows created.
+
+
+Commit complete.
+
+
+TYPE_OFFRE		 NB
+---------------- ----------
+session 	       1923
+demande groupée        2667
+
+2 rows selected.
+
+
+CODE	 DESCRIPTION					     PRIX    MINUTES PRIX_HEURE
+-------- --------------------------------------------- ---------- ---------- ----------
+G00002   demande groupée : 2 sessions sur 2 campus           1008        210      259.2
+G00005   demande groupée : 3 sessions sur 3 campus           1180        285     223.58
+S40	 session de allemand (campus 4) 		      377	 120	  188.5
+G00001   demande groupée : 2 sessions sur 2 campus            398        165     130.25
+
+4 rows selected.
+
+
+ NB_CAMPUS   DEMANDES PRIX_HEURE_MOYEN
+---------- ---------- ----------------
+	 1	  793		   300
+	 2	  628		273.27
+	 3	 1246		268.07
+
+3 rows selected.
+
+
+LANGUE	       SESSIONS PRIX_HEURE_MOYEN
+------------ ---------- ----------------
+FLE		    313 	  313.09
+allemand	    322 	  340.91
+anglais 	    319 	  328.25
+chinois 	    295 	  311.92
+espagnol	    361 	  327.64
+italien 	    313 	  326.32
+
+6 rows selected.
+
