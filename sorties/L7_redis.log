@@ -1,0 +1,20 @@
+== chargement des sessions de septembre 2026 (places restantes = capacité - confirmées)
+All data transferred. Waiting for the last reply...
+Last reply received from server.
+errors: 0, replies: 3846
+3846
+script chargé : e8319737624a31863554b43079db0e40f99a0e59
+== démonstration sur places:17538 : on la ramène à 2 places, puis 20 clients simultanés
+acceptés : 2   refusés : 18   places restantes : 0
+== parcours sur 3 sessions dont une pleine : rien n'est décompté
+avant : places:15284=6 places:44813=7 places:17538=0
+-1
+places:17538
+après : places:15284=6 places:44813=7 places:17538=0
+== panier gardé 10 minutes puis expiré automatiquement (TTL)
+panier:client5 : TTL 581 s
+2
+== débit mesuré (100 000 réservations, 50 clients) sur une session de test
+EVALSHA e8319737624a31863554b43079db0e40f99a0e59 1 places:bench __rand_int__ 600: 13800.72 requests per second, p50=2.103 msec
+== mémoire utilisée
+used_memory_human:1.95M
