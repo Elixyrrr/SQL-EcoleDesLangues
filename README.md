@@ -1,1 +1,58 @@
 # SQL-EcoleDesLangues
+
+Projet Data Storage Systems · groupe 07 · École de langues (Bordeaux, Tours, Angers).
+
+## Exécuter les scripts
+
+Prérequis : le kit du cours, avec le conteneur `oracle-bdd` démarré (`docker compose up -d` dans `1-oracle-mysql`).
+
+1. Depuis la racine de ce dépôt, copier les CSV dans le conteneur :
+   ```
+   docker cp donnees/. oracle-bdd:/opt/oracle/donnees_g07
+   ```
+2. En **SYSTEM** (mot de passe `oracle`, service `FREEPDB1`) : `scripts/00_repertoire.sql`
+3. En **club** (mot de passe `club`, service `FREEPDB1`), dans l'ordre :
+
+| Script | Livrable | Rôle |
+|---|---|---|
+| `scripts/01_schema.sql` | L1 | création des tables et des contraintes |
+| `scripts/02_chargement.sql` | L2 | chargement des CSV et traitement des défauts |
+| `scripts/03_controles.sql` | L2 | valeurs de contrôle C1 à C9 |
+| `scripts/04_requetes.sql` | L2 | dix requêtes métier |
+| `scripts/05_normalisation.sql` | L3 | fichier à plat, dépendances fonctionnelles, décomposition sans perte |
+| `scripts/06_denormalisation.sql` | L3 | compteur de places, triggers et mesures |
+| `scripts/07_triggers.sql` | L4 | journal d'audit et contrôle de la date d'inscription |
+| `scripts/08_package.sql` | L4 | package de la demande groupée, tout ou rien |
+| `scripts/09_session1.sql`, `09_session2.sql` | L4 | anomalie de concurrence, à lancer dans deux connexions |
+| `scripts/10_optimisation.sql` | L5 | trois requêtes avant et après, vue matérialisée |
+| `scripts/11_securite.sql` | L5 | rôles, vue de restriction, sécurité par ligne, masquage, audit ; en **SYSTEM** |
+| `scripts/12_preuves.sql` | L5 | ce que voit chaque compte ; le script change lui-même de connexion |
+
+Pour recharger les données, reprendre à partir de `01_schema.sql` : relancer `02_chargement.sql` seul prend plusieurs minutes.
+Si un plan d'exécution ne s'affiche pas après un rechargement (`ORA-01403` dans `06` ou `10`), relancer le script : le plan apparaît au second passage.
+
+En SQL*Plus, par exemple :
+```
+docker exec -it oracle-bdd sqlplus club/club@localhost:1521/FREEPDB1
+```
+puis `@chemin/vers/01_schema.sql`, et ainsi de suite.
+
+## Documents
+
+- `docs/L1_modele.md` : règles de gestion, schéma entité-association, schéma relationnel
+- `docs/L2_chargement_requetes.md` : traitement des défauts, valeurs de contrôle, requêtes et résultats
+- `docs/L3_normalisation.md` : fichier à plat, dépendances fonctionnelles, décomposition, dénormalisation
+- `docs/L4_plsql_transactions.md` : triggers, package, anomalie de concurrence
+- `docs/L5_optimisation_securite.md` : plans avant et après, vue matérialisée, droits de chaque compte
+
+## Usage de l'IA
+
+Claude Code (Anthropic) a été utilisé pour :
+
+- le livrable 3 : scripts `05_normalisation.sql` et `06_denormalisation.sql`, document `L3_normalisation.md` ;
+- le livrable 4 : scripts `07` à `09`, document `L4_plsql_transactions.md` ;
+- le livrable 5 : scripts `10` à `12`, document `L5_optimisation_securite.md` ;
+- le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;
+- les schémas Excalidraw du L1.
+
+Le groupe a choisi de déplacer le statut et de retenir le compteur de places comme dénormalisation.
