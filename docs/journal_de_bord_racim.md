@@ -52,6 +52,14 @@ J'ai rejoué L1 à L6 dans des conteneurs neufs. Il ne restait que les refus et 
 
 J'ai rejoué L1 à L6 et le bonus ensemble dans des conteneurs neufs, pour vérifier que mes scripts fonctionnent avec ceux du groupe : 34 contrôles réussis, aucune erreur inattendue. Je n'ai pas relancé le L7.
 
+J'ai ensuite relancé les tests du L6 dans SQL Developer et en ligne de commande pour faire les captures. Les résultats sont les mêmes que dans le document du L6.
+
+### Rédiger l'ADR-03
+
+Le rapport avait déjà une ADR sur la demande groupée (ADR-01) et une sur Redis (ADR-02), mais aucune sur la distribution. L'ADR-03 porte donc sur la clé de sharding, avec les trois clés comparées la veille et les mesures de la panne d'un shard.
+
+Elle garde campus + session et note ce que ce choix coûte : des shards déséquilibrés, et un historique d'étudiant qui interroge les trois shards. Elle fixe aussi un seuil : si Tours dépasse 60 % des inscriptions, on ajoute un second shard à sa zone. L'ADR est au statut « proposé », en attendant la validation du groupe.
+
 ## Usage de l'IA
 
-J'ai utilisé Claude Code (Anthropic) pour écrire et tester les scripts du L6, chercher la cause des erreurs, et rédiger le document du L6 et ce journal. Le détail est dans `docs/declaration_IA.md`.
+J'ai utilisé Claude Code (Anthropic) pour écrire et tester les scripts du L6, chercher la cause des erreurs, et rédiger le document du L6, l'ADR-03 et ce journal. Le détail est dans `docs/declaration_IA.md`.
