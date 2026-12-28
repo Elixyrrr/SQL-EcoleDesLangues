@@ -5,7 +5,7 @@
 | Membre | Outil |
 |---|---|
 | Ilyes | Claude (Anthropic) |
-| Nicolas | *[à compléter par Nicolas]* |
+| Nicolas | Claude Code (Anthropic) |
 | Racim | Claude Code (Anthropic) |
 | Heriol | Claude Code (Anthropic) |
 
@@ -14,6 +14,14 @@
 - **Règles de gestion (L1) :** aide à la rédaction, pour garder leur cohérence avec les données des CSV.
 - **ADR-01 :** format de l'ADR (structure du modèle du cours) et sa version Word.
 - **Journal de bord :** aide à la rédaction.
+
+### Nicolas
+
+- **Livrables 3 à 5 (`05_normalisation.sql` à `12_preuves.sql`, documents L3 à L5) :** écriture des scripts SQL et PL/SQL, et rédaction des documents.
+- **Déplacement du statut dans DEMANDE :** adaptation des scripts `01` à `04` et des documents L1 et L2, et schémas du L1 en version Excalidraw.
+- **Tests, mesures et débogage :** exécution des scripts sur Oracle, relevé des blocs lus et recherche de la cause des erreurs `ORA-`.
+- **ADR-01 :** aide à la relecture, avec un nouveau calcul des chiffres du contexte à partir des CSV.
+- **Journal de bord et cette partie de la déclaration :** rédaction, à partir de l'historique du projet.
 
 ### Racim
 
@@ -29,6 +37,11 @@
 - **ADR-01 :** j'ai gardé la structure du modèle du cours et la version Word. L'ADR a été relue et validée par Nicolas avant d'être acceptée.
 - **Journal de bord :** j'ai gardé la mise en forme par date et par rubrique. J'ai corrigé la date de la première entrée, remplacée par le 28/11, date réelle de mon analyse et de mon premier schéma, et j'ai fait retirer la section « Reste à faire ».
 
+### Nicolas
+
+- **Gardé :** le déplacement du statut dans DEMANDE et le compteur de places, que j'ai choisis parmi les options proposées par l'IA.
+- **Corrigé :** j'ai demandé de suivre le style déjà présent dans le dépôt, pour les documents comme pour les commentaires des scripts.
+
 ### Racim
 
 - **Gardé :** la répartition par campus et la clé de sharding campus + session, parce que les mesures les justifient (nombre de shards interrogés, répartition du jour du pic).
@@ -36,7 +49,9 @@
 
 ## 4. Cas où l'IA s'est trompée
 
-- **Statut placé dans INSCRIPTION au lieu de DEMANDE.** La règle R10 rattachait le statut à la demande, mais l'IA m'avait conseillé de le laisser dans INSCRIPTION. Détecté par Nicolas au L3 : la dépendance fonctionnelle id_demande → statut montrait qu'INSCRIPTION n'était pas en 2NF. Corrigé en déplaçant le statut dans DEMANDE, sur le schéma entité-association et sur le schéma relationnel.
+- **Statut placé dans INSCRIPTION au lieu de DEMANDE.** La règle R10 rattachait le statut à la demande, mais l'IA m'avait conseillé de le laisser dans INSCRIPTION. Détecté au L3, pendant l'analyse des dépendances faite par Nicolas avec Claude Code : la dépendance id_demande → statut montrait qu'INSCRIPTION n'était pas en 2NF. Nicolas a choisi de corriger le modèle. Corrigé en déplaçant le statut dans DEMANDE, sur le schéma entité-association et sur le schéma relationnel.
+- **Triggers d'audit invalides (L4, Nicolas).** Le code écrit par l'IA utilisait `DELETING` et `INSERTING` à l'intérieur d'un `INSERT`, ce qu'Oracle refuse. Détecté à l'exécution du script (`ORA-04098`). Corrigé en calculant la valeur avant, dans une variable.
+- **Mauvais étudiant témoin (L5, Nicolas).** L'IA avait présenté l'étudiant 9 comme un étudiant de Bordeaux, alors qu'il est de Tours. Détecté en lisant le résultat du script de preuves. Corrigé avec l'étudiant 4.
 - **Demandes refusées au lieu d'attendre pendant la panne de Tours (L6, Racim).** Le code écrit par l'IA cherchait l'erreur `ORA-28000` (compte bloqué). Mais à travers une procédure distante, Oracle renvoie `ORA-04052`, et les demandes étaient refusées. Détecté en lançant le script de panne : elles n'arrivaient pas dans la file d'attente. Corrigé en cherchant l'erreur dans toute la pile.
 - **Une hésitation inventée (L6, Racim).** Le document du L6 disait que le groupe avait « hésité » entre deux façons de ranger les inscriptions, ce que rien ne prouvait. Détecté à la relecture et remplacé par la mesure des inscriptions hors campus (6,5 %).
 
