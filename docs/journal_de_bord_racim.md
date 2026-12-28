@@ -58,7 +58,7 @@ J'ai ensuite relancé les tests du L6 dans SQL Developer et en ligne de commande
 
 Le rapport avait déjà une ADR sur la demande groupée (ADR-01) et une sur Redis (ADR-02), mais aucune sur la distribution. L'ADR-03 porte donc sur la clé de sharding, avec les trois clés comparées la veille et les mesures de la panne d'un shard.
 
-Elle garde campus + session et note ce que ce choix coûte : des shards déséquilibrés, et un historique d'étudiant qui interroge les trois shards. Elle fixe aussi un seuil : si Tours dépasse 60 % des inscriptions, on ajoute un second shard à sa zone. L'ADR est au statut « proposé », en attendant la validation du groupe.
+Elle garde campus + session et note ce que ce choix coûte : des shards déséquilibrés, et un historique d'étudiant qui interroge les trois shards. Elle fixe aussi un seuil : si Tours dépasse 60 % des inscriptions, on ajoute un second shard à sa zone. 
 
 ## Usage de l'IA
 
