@@ -127,10 +127,21 @@ def main():
     for c in range(1, 10):
         doc.add_paragraph().add_run(f"C{c}").bold = True
         doc.add_picture(os.path.join(ICI, "captures", f"C{c}.png"), width=Cm(16.5))
-    doc.add_heading("B. Sorties des scripts des livrables", level=2)
-    doc.add_paragraph("Les requêtes et résultats des livrables sont dans les documents docs/L1 à L7 et "
-                      "dans le dossier sorties/ du dépôt https://github.com/Elixyrrr/SQL-EcoleDesLangues "
-                      "(21_objet_relationnel.log, L7_redis.log, L7_neo4j.log).")
+    doc.add_heading("B. Captures des requêtes des livrables", level=2)
+    doc.add_paragraph("Requêtes et résultats exécutés sur notre base. Les sorties complètes sont dans le "
+                      "dossier sorties/ du dépôt https://github.com/Elixyrrr/SQL-EcoleDesLangues.")
+    doc.add_heading("L2 · Requêtes métier R1 à R10 (scripts/04_requetes.sql, connexion BDD-club)", level=3)
+    for r in range(1, 11):
+        doc.add_paragraph().add_run(f"R{r}").bold = True
+        doc.add_picture(os.path.join(ICI, "captures", f"R{r}.png"), width=Cm(16.5))
+    for titre, images in (
+        ("Bonus · Objet-relationnel (scripts/21_objet_relationnel.sql)", ["BONUS_1", "BONUS_2"]),
+        ("L7 · Redis : réservation tout ou rien et débit (nosql/L7_redis.sh)", ["L7_REDIS"]),
+        ("L7 · Neo4j : recommandations et effacement (nosql/L7_neo4j.sh)", ["L7_NEO4J_1", "L7_NEO4J_2"]),
+    ):
+        doc.add_heading(titre, level=3)
+        for im in images:
+            doc.add_picture(os.path.join(ICI, "captures", im + ".png"), width=Cm(16.5))
     lettre = "C"
     for f in sorted(x for x in os.listdir(ICI) if x.startswith("journal_de_bord")):
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
