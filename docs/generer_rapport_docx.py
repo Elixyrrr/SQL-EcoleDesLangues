@@ -14,6 +14,21 @@ from docx.shared import Cm, Pt, RGBColor
 ICI = os.path.dirname(os.path.abspath(__file__))
 
 
+def etiquette(doc, texte):
+    """Titre d'une capture, gardé sur la même page que l'image qui suit."""
+    p = doc.add_paragraph()
+    p.add_run(texte).bold = True
+    p.paragraph_format.keep_with_next = True
+
+
+def image(doc, chemin, largeur=16.5, hauteur_max=10.5):
+    """Insère une image en limitant sa hauteur, pour éviter les fins de page vides."""
+    from PIL import Image
+    w, h = Image.open(chemin).size
+    largeur = min(largeur, hauteur_max * w / h)
+    doc.add_picture(chemin, width=Cm(largeur))
+
+
 def ombrer(cellule, couleur):
     tcpr = cellule._tc.get_or_add_tcPr()
     shd = OxmlElement("w:shd")
@@ -77,7 +92,7 @@ def ajouter_md(doc, md, mcd=None):
             continue
         m = re.match(r"^!\[[^\]]*\]\(([^)]+)\)", l)
         if m:
-            doc.add_picture(os.path.join(ICI, m.group(1)), width=Cm(15))
+            image(doc, os.path.join(ICI, m.group(1)), 15, 9)
             i += 1
             continue
         if l.startswith("#"):
@@ -125,15 +140,15 @@ def main():
     doc.add_paragraph("Chaque capture montre la requête de scripts/03_controles.sql, son résultat et "
                       "le nom de la connexion BDD-club (SQL Developer, conteneur oracle-bdd du kit).")
     for c in range(1, 10):
-        doc.add_paragraph().add_run(f"C{c}").bold = True
-        doc.add_picture(os.path.join(ICI, "captures", f"C{c}.png"), width=Cm(16.5))
+        etiquette(doc, f"C{c}")
+        image(doc, os.path.join(ICI, "captures", f"C{c}.png"))
     doc.add_heading("B. Captures des requêtes des livrables", level=2)
     doc.add_paragraph("Requêtes et résultats exécutés sur notre base. Les sorties complètes sont dans le "
                       "dossier sorties/ du dépôt https://github.com/Elixyrrr/SQL-EcoleDesLangues.")
     doc.add_heading("L2 · Requêtes métier R1 à R10 (scripts/04_requetes.sql, connexion BDD-club)", level=3)
     for r in range(1, 11):
-        doc.add_paragraph().add_run(f"R{r}").bold = True
-        doc.add_picture(os.path.join(ICI, "captures", f"R{r}.png"), width=Cm(16.5))
+        etiquette(doc, f"R{r}")
+        image(doc, os.path.join(ICI, "captures", f"R{r}.png"))
     for titre, images in (
         ("L6 · Fragmentation et vues globales (scripts 14 et 15)", ["L6-1", "L6-1bis", "L6-2", "L6-3", "L6-4a", "L6-4b"]),
         ("L6 · Demande groupée et COMMIT coupé (scripts 15 et 17)", ["L6-5", "L6-8"]),
@@ -145,7 +160,7 @@ def main():
     ):
         doc.add_heading(titre, level=3)
         for im in images:
-            doc.add_picture(os.path.join(ICI, "captures", im + ".png"), width=Cm(16.5))
+            image(doc, os.path.join(ICI, "captures", im + ".png"))
     lettre = "C"
     for f in sorted(x for x in os.listdir(ICI) if x.startswith("journal_de_bord")):
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
