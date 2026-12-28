@@ -9,7 +9,7 @@ Moteurs : Oracle AI Database 26ai Free (kit du cours, compte `club`), MongoDB sh
 
 Requêtes : `scripts/03_controles.sql` (annexe A). Les neuf valeurs ont aussi été calculées directement sur les CSV : elles concordent.
 
-| | Mesure | Valeur |
+| N° | Mesure | Valeur |
 |---|---|---|
 | C1 | personnes distinctes | **21 471** (21 544 lignes − 73 doublons d'email ; les 32 lignes sans email comptent chacune pour une personne) |
 | C2 | opérations non valides | **397** : session inexistante 220 · date après le début 97 · montant négatif 80 |
@@ -162,7 +162,7 @@ Une seule requête traite les deux sortes d'offres (`IS OF`, `TREAT`, appel poly
 
 **3. Critères.**
 
-| | A | **B package + verrou** | C SERIALIZABLE | D application |
+| Critère | A | **B package + verrou** | C SERIALIZABLE | D application |
 |---|---|---|---|---|
 | Cohérence | −− (demande partielle) | ++ (tout ou rien, 0 sur-réservation) | + (refus `ORA-08177`) | − (dépend de chaque client) |
 | Disponibilité | + | + (attente limitée aux sessions demandées) | − (demande perdue sans rejeu) | + |
@@ -189,7 +189,7 @@ Une seule requête traite les deux sortes d'offres (`IS OF`, `TREAT`, appel poly
 
 **3. Critères.**
 
-| | A Oracle | B optimiste | **C Redis + Lua** | D MongoDB |
+| Critère | A Oracle | B optimiste | **C Redis + Lua** | D MongoDB |
 |---|---|---|---|---|
 | Cohérence | ++ (0 sur-réservation mesurée) | + (nouvelles tentatives) | + (Lua atomique ; Oracle reste juge) | + |
 | Disponibilité | − (attente sur le verrou) | + | + (reconstruit depuis Oracle) | + |
@@ -216,7 +216,7 @@ Une seule requête traite les deux sortes d'offres (`IS OF`, `TREAT`, appel poly
 
 **3. Critères.**
 
-| | **A campus + session** | B étudiant haché | C date |
+| Critère | **A campus + session** | B étudiant haché | C date |
 |---|---|---|---|
 | Cohérence | + (primaire de chaque shard) | + | + |
 | Disponibilité | ++ (Tours en panne : Bordeaux et Angers répondent) | − (chaque campus est réparti sur les trois shards) | − (idem) |
