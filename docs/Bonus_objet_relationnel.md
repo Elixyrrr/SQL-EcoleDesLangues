@@ -1,6 +1,6 @@
 # Bonus · Objet-relationnel — École de langues (groupe 07)
 
-Script : `scripts/13_objet_relationnel.sql` (compte club, après `02_chargement.sql`). Sortie : `sorties/13_objet_relationnel.log`.
+Script : `scripts/21_objet_relationnel.sql` (compte club, après `02_chargement.sql`). Sortie : `sorties/21_objet_relationnel.log`.
 
 ## 1. Les types
 

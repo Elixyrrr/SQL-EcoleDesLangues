@@ -104,7 +104,7 @@ L'audit unifié trace aussi les refus (code 2004 pour le compte d'accueil). Limi
 | Panne de Tours : lecture sur répliques, demandes touchant Tours mises en attente | réplique en retard d'une inscription ; à la reprise, 2 demandes rejouées (1 acceptée, 1 refusée) |
 | MongoDB : clé `{ id_campus: 1, id_session: 1 }` | une requête de campus sur 1 shard ; la clé date mettrait 100 % du pic sur un shard |
 
-Classement CAP par opération : la demande groupée est CP (un campus en panne la bloque), la consultation des places et le chiffre d'affaires sur répliques sont AP. Ce livrable est sur la branche `feat/livrable6` (scripts `13_sites.sql` à `20_mongodb_panne.js`, document `docs/L6_distribution.md`).
+Classement CAP par opération : la demande groupée est CP (un campus en panne la bloque), la consultation des places et le chiffre d'affaires sur répliques sont AP. Scripts `13_sites.sql` à `20_mongodb_panne.js`, document `docs/L6_distribution.md`.
 
 ## L7 · NoSQL
 
