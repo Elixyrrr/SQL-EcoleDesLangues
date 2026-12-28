@@ -115,7 +115,7 @@ Claude Code (Anthropic) a été utilisé pour :
 - le livrable 3 : scripts `05_normalisation.sql` et `06_denormalisation.sql`, document `L3_normalisation.md` ;
 - le livrable 4 : scripts `07` à `09`, document `L4_plsql_transactions.md` ;
 - le livrable 5 : scripts `10` à `12`, document `L5_optimisation_securite.md` ;
-- le livrable 6 : scripts `13` à `20`, `.gitattributes`, document `L6_distribution.md` ;
+- le livrable 6 : scripts `13_sites.sql` à `20_mongodb_panne.js`, `.gitattributes`, document `L6_distribution.md` ;
 - le livrable 7 : dossier `nosql/`, document `L7_nosql.md` ;
 - le bonus : script `21_objet_relationnel.sql`, document `Bonus_objet_relationnel.md` ;
 - le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;

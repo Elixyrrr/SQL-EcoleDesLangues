@@ -96,15 +96,41 @@ L'audit unifié trace aussi les refus (code 2004 pour le compte d'accueil). Limi
 
 | Décision | Mesure ou résultat |
 |---|---|
-| Un schéma par campus, plus `SITE_DONNEES` (coordonnées, répliques) et `SITE_SIEGE` (vues globales) | Tours 162 669 (45,9 %) · Angers 113 113 (31,9 %) · Bordeaux 78 676 (22,2 %) |
-| Inscription fragmentée selon le campus de la **session** | 6,5 % des inscriptions sont hors du campus de l'étudiant : suivre l'étudiant aurait réparti le contrôle des places |
-| Demande copiée sur chaque campus engagé, une copie pilote | + 3 120 lignes (0,9 %) |
-| Vues globales du siège | C1 à C9 identiques ; `WHERE ID_CAMPUS = 3` n'appelle que Tours |
-| Demande multi-campus par validation en deux phases | session complète à Tours : refus partout ; COMMIT coupé : `ORA-02050` puis annulation |
-| Panne de Tours : lecture sur répliques, demandes touchant Tours mises en attente | réplique en retard d'une inscription ; à la reprise, 2 demandes rejouées (1 acceptée, 1 refusée) |
-| MongoDB : clé `{ id_campus: 1, id_session: 1 }` | une requête de campus sur 1 shard ; la clé date mettrait 100 % du pic sur un shard |
+| Un schéma par campus, plus `SITE_DONNEES` (coordonnées, rejets, répliques) et `SITE_SIEGE` (liens et vues globales) | inscriptions : Tours 162 669 (45,9 %) · Angers 113 113 (31,9 %) · Bordeaux 78 676 (22,2 %) ; 0 ligne manquante, 0 en trop (L6-1) |
+| Inscription rangée avec sa **session**, pas avec son étudiant | 22 955 inscriptions (6,5 %) sont prises hors du campus de l'étudiant (L6-1bis) |
+| Demande copiée sur chaque campus engagé, avec une copie pilote | 3 120 lignes en plus (0,9 %) |
+| Vues globales au siège | C1 à C9 identiques au L2 ; `WHERE ID_CAMPUS = 3` n'appelle que Tours (L6-3, L6-4a, L6-4b) |
+| Demande multi-campus validée en deux phases | session complète à Tours : `ORA-20005`, rien n'est gardé à Bordeaux ; COMMIT coupé avant la décision : 0 campus sur 2 ; après : 2 sur 2 (L6-5, L6-8) |
+| Panne de Tours : lecture sur réplique, demandes en attente | la réplique annonce 3 places au lieu de 2 ; à la reprise, 1 demande acceptée et 1 refusée, écart ramené à 0 (L6-6a à L6-7b) |
+| Clé de sharding `{ id_campus: 1, id_session: 1 }` | une requête de campus interroge 1 shard sur 3 (L6-9, L6-10) |
 
-Classement CAP par opération : la demande groupée est CP (un campus en panne la bloque), la consultation des places et le chiffre d'affaires sur répliques sont AP. Scripts `13_sites.sql` à `20_mongodb_panne.js`, document `docs/L6_distribution.md`.
+**Fragmentation.** L'inscription suit sa session pour que chaque campus compte ses places seul. En suivant l'étudiant, il aurait fallu interroger les autres campus avant chaque inscription. L'étudiant est coupé en deux : son nom reste sur son campus, son email et son téléphone vont sur `SITE_DONNEES`. En contrepartie, une clé étrangère ne peut pas viser un autre site : c'est la procédure du siège qui vérifie que l'étudiant existe.
+
+**Panne.** Nous avons bloqué Tours, le plus gros campus. Bordeaux et Angers continuent d'inscrire, et le chiffre d'affaires reste lisible sur les répliques. Mais nous n'acceptons pas d'inscription à partir d'une réplique : avec 3 places affichées pour 2 réelles, nous aurions créé des sur-réservations. Les demandes qui touchent Tours attendent donc son retour. Limite : les répliques sont rafraîchies à la main, il faudrait une tâche planifiée en production.
+
+**Clé de sharding.** Trois clés testées sur les 354 458 inscriptions :
+
+| Clé | Répartition totale | Jour du pic (10/09/2026) | Shards interrogés pour un campus |
+|---|---|---|---|
+| **campus + session** | 22,2 · 45,9 · 31,9 % | 22,1 · 46,5 · 31,4 % | **1** |
+| étudiant haché | 33,5 · 32,3 · 34,2 % | 33,4 · 33,0 · 33,7 % | 3 |
+| date | 33,3 · 33,3 · 33,3 % | 0 · 0 · **100 %** | 3 |
+
+La date envoie tout le pic sur un seul shard. L'étudiant haché est mieux équilibré, mais il mélange les campus. Nous gardons campus + session : les données restent sur leur site, et la panne du shard de Tours ne gêne ni Bordeaux ni Angers. Le prix à payer : le shard de Tours porte 2,1 fois plus de documents que celui de Bordeaux, et l'historique d'un étudiant interroge les trois shards.
+
+**CAP et PACELC.** Le classement dépend de l'opération, pas du moteur :
+
+| Opération | CAP | PACELC | Observé |
+|---|---|---|---|
+| Demande groupée | CP | PC/EC | un campus en panne la bloque |
+| Places restantes | AP | PA/EC | la réplique répond pendant la panne, avec du retard |
+| Chiffre d'affaires sur répliques | AP | PA/EL | toujours disponible, parfois en retard |
+| Vues globales du siège | CP | PC/EC | `ORA-28000` plutôt qu'un résultat incomplet |
+| MongoDB shardé | CP | PC/EC | les requêtes sur Tours échouent, sans réponse partielle |
+
+Pour réserver, il faut la bonne valeur ; pour consulter, un léger retard est acceptable.
+
+Scripts `13_sites.sql` à `20_mongodb_panne.js`, détail dans `docs/L6_distribution.md`. Les numéros entre parenthèses renvoient aux captures en annexe.
 
 ## L7 · NoSQL
 
@@ -179,5 +205,32 @@ Une seule requête traite les deux sortes d'offres (`IS OF`, `TREAT`, appel poly
 **6. Conséquences et risques.** Deux sources pour les places : Oracle reste juge, un refus rend la place, et le compteur est reconstruit chaque nuit et au redémarrage. Une panne de Redis perd les paniers en cours, pas les inscriptions confirmées. Seuil de révision : si le pic reste sous 1 000 inscriptions par heure, l'option A suffit.
 
 **7. RGPD.** Données : identifiants de panier et de session, aucun nom ni contact. Conservation : 10 minutes (durée de vie du panier). Effacement : automatique à l'expiration, sans persistance disque en production. Localisation : une instance par site, en France.
+
+### ADR-03 · Répartir les inscriptions sur les shards par campus et session
+
+**Statut** : proposé le 28/12/2026 par Racim, à valider par le groupe.
+
+**1. Contexte.** La collection MongoDB contient 354 458 inscriptions : 162 669 à Tours (45,9 %), 113 113 à Angers, 78 676 à Bordeaux. Le jour du pic, le 10/09/2026, en concentre 16 068 (C4). Les campus lisent surtout la feuille d'appel d'une session et leurs propres inscriptions. Il faut une clé qui garde ces lectures sur un seul shard et qui limite l'effet d'une panne.
+
+**2. Options.** A. `{ id_campus: 1, id_session: 1 }`, avec une zone par campus. B. `{ id_etudiant: "hashed" }`. C. `{ date_inscription: 1 }`, en trois périodes de même taille.
+
+**3. Critères.**
+
+| | **A campus + session** | B étudiant haché | C date |
+|---|---|---|---|
+| Cohérence | + (primaire de chaque shard) | + | + |
+| Disponibilité | ++ (Tours en panne : Bordeaux et Angers répondent) | − (chaque campus est réparti sur les trois shards) | − (idem) |
+| Latence | ++ (feuille d'appel : 1 shard, 6 documents lus) | − (3 shards, 354 458 lus) | − (3 shards, 354 458 lus) |
+| Volumétrie | − (Tours : 2,1 fois Bordeaux) | ++ (32,3 à 34,2 % par shard) | −− (100 % du pic sur un shard) |
+| Coût | + (trois zones à gérer) | ++ | − (périodes à redécouper) |
+| Sécurité | + (données d'un campus sur son shard ; ni compte ni TLS dans le kit) | − (campus mélangés) | − (campus mélangés) |
+
+**4. Mesures** (`19_mongodb_sharding.js`, `20_mongodb_panne.js`, captures L6-9 et L6-10). Répartition des trois clés : tableau du L6. Historique d'un étudiant : 3 shards avec A, 1 seul avec B, 26 documents lus dans les deux cas. Shard de Tours arrêté, avec la clé A : 78 676 inscriptions lues à Bordeaux et 113 113 à Angers ; Tours échoue après 8 s (`MaxTimeMSExpired`).
+
+**5. Décision.** Nous choisissons A, parce que les lectures courantes d'un campus restent sur un shard et que la panne d'un site ne bloque pas les autres. La session complète la clé, car `id_campus` seul n'a que 3 valeurs et les documents de Tours formeraient un bloc impossible à découper.
+
+**6. Conséquences et risques.** Les shards sont déséquilibrés et l'historique d'un étudiant interroge les trois : il échoue donc si un seul est en panne. Dans le kit, un shard n'a qu'un nœud ; il en faudrait trois pour que Tours reste disponible. Seuil de révision : si Tours dépasse 60 % des inscriptions, nous ajoutons un second shard à sa zone, sans changer de clé. Si l'historique d'un étudiant devient la lecture principale, nous reprendrons l'option B.
+
+**7. RGPD.** Données : identifiant de l'étudiant, sessions, dates et montants ; ni nom, ni email, ni téléphone. Minimisation : un shard ne contient que les inscriptions de son campus ; le siège les voit toutes. Conservation : 3 ans après la dernière session, comme dans l'ADR-01, par une purge planifiée qui reste à écrire. Effacement : supprimer par `id_etudiant` sur les trois shards, mais aussi dans Oracle (campus, `SITE_DONNEES`, répliques), dans les sauvegardes et dans le fichier d'export `inscriptions_g07.json`. Localisation : France, un shard par campus ; dans le kit, tout est sur la même machine.
 
 ## Annexes
