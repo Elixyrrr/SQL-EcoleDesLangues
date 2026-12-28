@@ -12,8 +12,10 @@ Ma part du projet : le livrable 7 (Redis et Neo4j), le bonus objet-relationnel e
 | 27/12/2026 | L7 Neo4j | Recommandation de langue vide pour la première personne testée | Une grande partie des personnes suit déjà toutes les langues. Test fait sur une personne qui suit 2 langues, avec en plus une recommandation de campus |
 | 27/12/2026 | L7 rendu | Document `docs/L7_nosql.md`, sorties dans `sorties/`, README mis à jour | Pull request #2 |
 | 27/12/2026 | Bonus choix | Où mettre de l'héritage qui ait un sens métier ? | Type abstrait `T_OFFRE` avec deux sous-types : une session de cours, et une demande groupée. `PRIX_PAR_HEURE()` est redéfinie pour la demande groupée, avec 10 % de remise dès 2 campus |
-| 27/12/2026 | Bonus | Table objet `OFFRE_CATALOGUE` : 1 923 sessions de la rentrée et 2 667 demandes groupées. Requêtes avec `IS OF`, `TREAT` et un appel polymorphe | Exécution sans erreur ORA (`sorties/13_objet_relationnel.log`). Prix moyen par heure : 300,00 pour 1 campus, 273,27 pour 2, 268,07 pour 3. Pull request #3 |
+| 27/12/2026 | Bonus | Table objet `OFFRE_CATALOGUE` : 1 923 sessions de la rentrée et 2 667 demandes groupées. Requêtes avec `IS OF`, `TREAT` et un appel polymorphe | Exécution sans erreur ORA (`sorties/21_objet_relationnel.log`). Prix moyen par heure : 300,00 pour 1 campus, 273,27 pour 2, 268,07 pour 3. Pull request #3 |
 | 27/12/2026 | Fusion | #2 fusionnée. #3 refusée par GitHub : conflit dans le README, où les deux branches ajoutaient une ligne aux mêmes endroits | `main` fusionnée dans `feat/bonus`, les deux lignes gardées, puis fusion de #3 |
+| 28/12/2026 | Rapport | Rapport du groupe à partir des documents L1 à L7, du bonus et des journaux | `docs/rapport.md` et `docs/generer_rapport_docx.py`, qui produit `docs/Rapport_groupe07.docx` (corps de 6 pages) |
+| 28/12/2026 | Intégration L6 | La branche L6 de Racim n'était pas fusionnée, et ses scripts `13_sites.sql`, `13_tables_campus.sql` prenaient le numéro du bonus `13_objet_relationnel.sql` | L6 fusionné (conflits du README et du `.gitignore` : les deux parties gardées) ; script du bonus renuméroté `21_objet_relationnel.sql` |
 
 ## Usage de l'IA
 

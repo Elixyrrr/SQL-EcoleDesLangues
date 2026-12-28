@@ -130,7 +130,7 @@ def main():
     doc.add_heading("B. Sorties des scripts des livrables", level=2)
     doc.add_paragraph("Les requêtes et résultats des livrables sont dans les documents docs/L1 à L7 et "
                       "dans le dossier sorties/ du dépôt https://github.com/Elixyrrr/SQL-EcoleDesLangues "
-                      "(13_objet_relationnel.log, L7_redis.log, L7_neo4j.log).")
+                      "(21_objet_relationnel.log, L7_redis.log, L7_neo4j.log).")
     lettre = "C"
     for f in sorted(x for x in os.listdir(ICI) if x.startswith("journal_de_bord")):
         doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
