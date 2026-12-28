@@ -27,7 +27,7 @@ Prérequis : le kit du cours, avec le conteneur `oracle-bdd` démarré (`docker 
 | `scripts/10_optimisation.sql` | L5 | trois requêtes avant et après, vue matérialisée |
 | `scripts/11_securite.sql` | L5 | rôles, vue de restriction, sécurité par ligne, masquage, audit ; en **SYSTEM** |
 | `scripts/12_preuves.sql` | L5 | ce que voit chaque compte ; le script change lui-même de connexion |
-| `scripts/13_objet_relationnel.sql` | Bonus | types objet avec héritage et méthode redéfinie, utilisés dans des requêtes |
+| `scripts/21_objet_relationnel.sql` | Bonus | types objet avec héritage et méthode redéfinie, utilisés dans des requêtes |
 
 Pour recharger les données, reprendre à partir de `01_schema.sql` : relancer `02_chargement.sql` seul prend plusieurs minutes.
 Si un plan d'exécution ne s'affiche pas après un rechargement (`ORA-01403` dans `06` ou `10`), relancer le script : le plan apparaît au second passage.
@@ -117,7 +117,7 @@ Claude Code (Anthropic) a été utilisé pour :
 - le livrable 5 : scripts `10` à `12`, document `L5_optimisation_securite.md` ;
 - le livrable 6 : scripts `13_sites.sql` à `20_mongodb_panne.js`, `.gitattributes`, document `L6_distribution.md` ;
 - le livrable 7 : dossier `nosql/`, document `L7_nosql.md` ;
-- le bonus : script `13_objet_relationnel.sql`, document `Bonus_objet_relationnel.md` ;
+- le bonus : script `21_objet_relationnel.sql`, document `Bonus_objet_relationnel.md` ;
 - le déplacement du statut dans `DEMANDE` : scripts `01` à `04`, documents L1 et L2 ;
 - les schémas Excalidraw du L1.
 
