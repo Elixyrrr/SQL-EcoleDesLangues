@@ -135,6 +135,10 @@ def main():
         doc.add_paragraph().add_run(f"R{r}").bold = True
         doc.add_picture(os.path.join(ICI, "captures", f"R{r}.png"), width=Cm(16.5))
     for titre, images in (
+        ("L6 · Fragmentation et vues globales (scripts 14 et 15)", ["L6-1", "L6-1bis", "L6-2", "L6-3", "L6-4a", "L6-4b"]),
+        ("L6 · Demande groupée et COMMIT coupé (scripts 15 et 17)", ["L6-5", "L6-8"]),
+        ("L6 · Panne de Tours et reprise (script 17)", ["L6-6a", "L6-6b1", "L6-6b2", "L6-7a", "L6-7b"]),
+        ("L6 · MongoDB : clés de sharding et panne d'un shard (scripts 19 et 20)", ["L6-9", "L6-10"]),
         ("Bonus · Objet-relationnel (scripts/21_objet_relationnel.sql)", ["BONUS_1", "BONUS_2"]),
         ("L7 · Redis : réservation tout ou rien et débit (nosql/L7_redis.sh)", ["L7_REDIS"]),
         ("L7 · Neo4j : recommandations et effacement (nosql/L7_neo4j.sh)", ["L7_NEO4J_1", "L7_NEO4J_2"]),
