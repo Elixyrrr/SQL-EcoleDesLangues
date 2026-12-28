@@ -109,7 +109,7 @@ Exécuté deux fois de suite sur une installation neuve d'Oracle : aucune erreur
 
 - Scripts de L3 à L5 rejoués sur une installation neuve d'Oracle : aucune erreur, hormis les refus volontaires des tests ; C1 à C9 inchangées.
 - Captures des valeurs de contrôle C1 à C9 dans SQL Developer, connexion `BDD-club` : les neuf valeurs sont exactes.
-- ADR-01 rédigée, relue et validée par Nicolas le 27/12 (statut « accepté ») ; la contrainte imposée reste à compléter quand l'enseignante l'aura donnée.
+- ADR-01 rédigée, relue et validée par Nicolas le 27/12 (statut « accepté »).
 
 ### Mesures pour l'ADR-01
 
