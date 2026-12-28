@@ -126,8 +126,6 @@ Une seule requête traite les deux sortes d'offres (`IS OF`, `TREAT`, appel poly
 
 ## ADR
 
-**Contrainte imposée** : [à compléter quand l'enseignante l'aura donnée].
-
 ### ADR-01 · Demande groupée « tout ou rien » dans Oracle
 
 **Statut** : accepté le 27/12/2026, relu et validé par Nicolas. La version complète au format du cours est le document Word d'Ilyes ; en voici l'essentiel.
