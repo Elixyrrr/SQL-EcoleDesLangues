@@ -7,7 +7,7 @@
 | Ilyes | Claude (Anthropic) |
 | Nicolas | *[à compléter par Nicolas]* |
 | Racim | *[à compléter par Racim]* |
-| Heriol | *[à compléter par Heriol]* |
+| Heriol | Claude Code (Anthropic) |
 
 ## 2. Pour quoi faire (Ilyes)
 
@@ -24,3 +24,9 @@
 ## 4. Cas où l'IA s'est trompée
 
 - **Statut placé dans INSCRIPTION au lieu de DEMANDE.** La règle R10 rattachait le statut à la demande, mais l'IA m'avait conseillé de le laisser dans INSCRIPTION. Détecté par Nicolas au L3 : la dépendance fonctionnelle id_demande → statut montrait qu'INSCRIPTION n'était pas en 2NF. Corrigé en déplaçant le statut dans DEMANDE, sur le schéma entité-association et sur le schéma relationnel.
+
+## Partie d'Heriol
+
+- **Pour quoi faire :** j'ai utilisé Claude Code pour m'aider à écrire les scripts du livrable 7 (Redis et Neo4j) et du bonus objet-relationnel, à rédiger le rapport et à fusionner les branches.
+- **Ce que j'ai gardé et corrigé :** j'ai relu et exécuté chaque script sur notre base ; les résultats du rapport viennent de ces exécutions. J'ai demandé de reprendre le modèle du groupe (tables, noms, compte `club`) plutôt qu'un autre schéma.
+- **Cas où l'IA s'est trompée :** elle avait proposé d'importer le graphe Neo4j avec `MERGE` sur chaque relation. L'import dépassait 10 minutes ; je l'ai constaté à l'exécution, et nous sommes passés à une agrégation en Python suivie de `CREATE` (2 min 20 s).
